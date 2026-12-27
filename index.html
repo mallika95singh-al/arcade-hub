@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arcade Hub - Neon Browser Games</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <h1 class="logo">ARCADE <span>HUB</span></h1>
+      <p class="subtitle">Free Open-Source Browser Games Collection</p>
+      <nav class="game-menu" aria-label="Game selection">
+        <button class="menu-btn active" data-game="snake">Snake</button>
+        <button class="menu-btn" data-game="tictactoe">Tic-Tac-Toe</button>
+        <button class="menu-btn" data-game="memory">Memory Match</button>
+        <button class="menu-btn" data-game="2048">2048</button>
+      </nav>
+    </header>
+
+    <section class="hud">
+      <div class="score-box">
+        <span class="label">SCORE</span>
+        <span id="current-score" class="value">0</span>
+      </div>
+      <div class="score-box">
+        <span class="label">HIGH SCORE</span>
+        <span id="high-score" class="value neon-pink">0</span>
+      </div>
+      <button id="restart-btn" class="restart-btn">Restart</button>
+    </section>
+
+    <main class="game-stage">
+      <div id="game-status" class="game-status">Use Arrow Keys or WASD to move</div>
+      <div id="game-board" class="game-board"></div>
+
+      <div id="touch-controls" class="touch-controls hidden">
+        <button class="dpad-btn" data-dir="UP" aria-label="Up">▲</button>
+        <div class="dpad-row">
+          <button class="dpad-btn" data-dir="LEFT" aria-label="Left">◀</button>
+          <button class="dpad-btn" data-dir="DOWN" aria-label="Down">▼</button>
+          <button class="dpad-btn" data-dir="RIGHT" aria-label="Right">▶</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Built with HTML, CSS &amp; Vanilla JS &bull; High scores saved locally</p>
+    </footer>
+  </div>
+
+  <script src="games.js"></script>
+</body>
+</html>
