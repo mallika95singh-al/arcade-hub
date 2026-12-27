@@ -1,47 +1,48 @@
-# Arcade Hub
+# Arcade Hub & AI Tools
 
-Free, open-source browser games collection featuring **Snake**, **Tic-Tac-Toe**, **Memory Match**, and **2048** with persistent high scores and a responsive neon dark-mode design.
+Free, open-source browser games and offline AI & utility tools platform featuring **Snake**, **Tic-Tac-Toe**, **Memory Match**, **2048**, plus a built-in **Smart AI Assistant** and **4 Client-Side Utility Tools** in a responsive neon dark-mode design.
 
 ## Overview
 
-Arcade Hub brings four classic, lightweight browser games together in a single, distraction-free interface. Built with pure HTML5, CSS3, and vanilla JavaScript, it requires no external libraries or build tools and runs directly in any modern desktop or mobile browser.
+Arcade Hub & AI Tools brings four classic, lightweight browser games together with everyday productivity and AI tools in a single, distraction-free interface. Built with pure HTML5, CSS3, and vanilla JavaScript, it requires no build tools or API keys and runs directly in any modern desktop or mobile browser.
 
 ## Games Included
 
-1. **Snake** – Guide the glowing neon snake to eat food, grow longer, and avoid colliding with walls or yourself.
-2. **Tic-Tac-Toe** – Play against a smart AI opponent on a 3x3 grid. Try to get three in a row before the AI does!
-3. **Memory Match** – Flip cards to find matching pairs in as few moves as possible.
-4. **2048** – Slide and merge numbered tiles on a 4x4 grid to reach the elusive 2048 tile.
+1. **Snake** - Guide the glowing neon snake to eat food, grow longer, and avoid colliding with walls or yourself.
+2. **Tic-Tac-Toe** - Play against a smart AI opponent on a 3x3 grid. Try to get three in a row before the AI does!
+3. **Memory Match** - Flip cards to find matching pairs in as few moves as possible.
+4. **2048** - Slide and merge numbered tiles on a 4x4 grid to reach the elusive 2048 tile.
 
-## How to Play
+## AI Assistant & Utility Tools
 
-1. Open `index.html` in your web browser (or visit the hosted site).
-2. Choose any game from the top navigation menu.
-3. Use your **keyboard** (Arrow keys / WASD for Snake and 2048) or **mouse / touch** (buttons, clicks, and on-screen controls) to play.
-4. Click **Restart** anytime to reset the current game. Your best scores are automatically saved locally!
+Switch to the **AI & Tools** tab in the top navigation bar to access five client-side tools powered by `tools.js`:
 
-## Features
+1. **Smart AI Assistant (Offline Chatbot)**
+   - Works 100% offline in the browser with no API key required.
+   - Solves math expressions (e.g., `24 * 15 + 10`), provides game strategy tips (Snake, Tic-Tac-Toe, Memory Match, 2048), shares programming facts and quotes, and responds to everyday prompts.
+   - Includes quick-prompt chips for instant interaction.
+2. **Password Generator**
+   - Adjustable length slider (6 to 32 characters) using cryptographically secure `window.crypto.getRandomValues`.
+   - Toggles for uppercase, lowercase, numbers, and symbols.
+   - Real-time password strength indicator and one-click copy button.
+3. **QR Code Generator**
+   - Instant QR code generation for any text or URL via `api.qrserver.com`.
+   - One-click **Download QR PNG** option.
+4. **Smart Calculator**
+   - Clean neon keypad supporting basic arithmetic (`+`, `-`, `*`, `/`), decimals, percentage (`%`), backspace, and clear.
+5. **Quick Notes (Auto-Saved)**
+   - Fast scratchpad that automatically saves notes to `localStorage` with live word and character counts.
 
-- **Modern Dark Mode & Neon UI:** Glowing cyberpunk-inspired aesthetics with smooth animations.
-- **Fully Responsive:** Optimized for both desktop screens and mobile touch devices.
-- **Persistent High Scores:** Uses `localStorage` to save your best scores across sessions.
-- **Smart Tic-Tac-Toe AI:** Challenging computer opponent with win/block logic.
-- **Zero Dependencies:** Pure HTML, CSS, and JavaScript.
+## How to Play & Use
 
-## Future Contributions
+1. Open `index.html` in any modern web browser.
+2. Use the top navigation tabs (**Games** / **AI & Tools**) to switch between the arcade and utility tools.
+3. High scores and Quick Notes are saved automatically in your browser's `localStorage`.
 
-Contributions are always welcome! Here are a few ways you can help improve Arcade Hub:
-- Add new classic games (e.g., Tetris, Minesweeper, Pong, or Flappy Bird).
-- Add sound effects and background music toggles.
-- Implement difficulty levels for Snake and Tic-Tac-Toe.
-- Improve accessibility and keyboard shortcuts.
+## Project Structure
 
-To contribute:
-1. Fork the repository.
-2. Create a new feature branch (`git checkout -b feature/new-game`).
-3. Commit your changes (`git commit -m "Add new game"`).
-4. Push to the branch and open a Pull Request.
-
-## License
-
-This project is open source and available under the MIT License.
+- `index.html` - Main layout, top navigation tabs, game stage, and AI & Tools UI.
+- `style.css` - Neon dark-mode styling, responsive layout, chat window, sliders, and calculator grid.
+- `games.js` - Game logic for Snake, Tic-Tac-Toe, Memory Match, and 2048.
+- `tools.js` - Client-side logic for the Smart AI Assistant, Password Generator, QR Code Generator, Smart Calculator, and Quick Notes.
+- `README.md` - Project documentation.
