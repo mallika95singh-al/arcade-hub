@@ -3,53 +3,186 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arcade Hub - Neon Browser Games</title>
+  <title>Arcade Hub &amp; AI Tools - Neon Browser Platform</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app-container">
     <header class="header">
       <h1 class="logo">ARCADE <span>HUB</span></h1>
-      <p class="subtitle">Free Open-Source Browser Games Collection</p>
+      <p class="subtitle">Free Open-Source Browser Games &amp; Offline AI Tools</p>
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button class="nav-tab-btn active" data-section="games">🎮 Games</button>
+        <button class="nav-tab-btn" data-section="tools">🤖 AI &amp; Tools</button>
+      </nav>
+    </header>
+
+    <div id="games-section">
       <nav class="game-menu" aria-label="Game selection">
         <button class="menu-btn active" data-game="snake">Snake</button>
         <button class="menu-btn" data-game="tictactoe">Tic-Tac-Toe</button>
         <button class="menu-btn" data-game="memory">Memory Match</button>
         <button class="menu-btn" data-game="2048">2048</button>
       </nav>
-    </header>
 
-    <section class="hud">
-      <div class="score-box">
-        <span class="label">SCORE</span>
-        <span id="current-score" class="value">0</span>
+      <section class="hud">
+        <div class="score-box">
+          <span class="label">SCORE</span>
+          <span id="current-score" class="value">0</span>
+        </div>
+        <div class="score-box">
+          <span class="label">HIGH SCORE</span>
+          <span id="high-score" class="value neon-pink">0</span>
+        </div>
+        <button id="restart-btn" class="restart-btn">Restart</button>
+      </section>
+
+      <main class="game-stage">
+        <div id="game-status" class="game-status">Use Arrow Keys or WASD to move</div>
+        <div id="game-board" class="game-board"></div>
+
+        <div id="touch-controls" class="touch-controls hidden">
+          <button class="dpad-btn" data-dir="UP" aria-label="Up">▲</button>
+          <div class="dpad-row">
+            <button class="dpad-btn" data-dir="LEFT" aria-label="Left">◀</button>
+            <button class="dpad-btn" data-dir="DOWN" aria-label="Down">▼</button>
+            <button class="dpad-btn" data-dir="RIGHT" aria-label="Right">▶</button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <section id="tools-section" class="tools-section hidden" aria-label="AI and Utility Tools">
+      <nav class="tools-subnav" aria-label="Tool selection">
+        <button class="tool-tab-btn active" data-tool="ai-chat">🤖 Smart AI</button>
+        <button class="tool-tab-btn" data-tool="password-gen">🔐 Password Gen</button>
+        <button class="tool-tab-btn" data-tool="qr-gen">📱 QR Code</button>
+        <button class="tool-tab-btn" data-tool="calculator">🧮 Calculator</button>
+        <button class="tool-tab-btn" data-tool="notes">📝 Quick Notes</button>
+      </nav>
+
+      <!-- 1. Smart AI Assistant -->
+      <div id="tool-ai-chat" class="tool-panel tool-card">
+        <div class="tool-header">
+          <h2>Smart AI Assistant</h2>
+          <span class="tool-badge">Offline &bull; No API Key</span>
+        </div>
+        <div class="ai-chips">
+          <button type="button" class="ai-chip" data-prompt="24 * 15 + 10">24 * 15 + 10</button>
+          <button type="button" class="ai-chip" data-prompt="Snake tip">Snake Tip</button>
+          <button type="button" class="ai-chip" data-prompt="2048 tip">2048 Tip</button>
+          <button type="button" class="ai-chip" data-prompt="Programming fact">Coding Fact</button>
+          <button type="button" class="ai-chip" data-prompt="Quote">Quote</button>
+        </div>
+        <div id="ai-chat-messages" class="chat-messages">
+          <div class="chat-msg bot-msg">Hello! I'm your offline Arcade Hub AI. Ask me math expressions, game tips, programming facts, or quotes!</div>
+        </div>
+        <form id="ai-chat-form" class="chat-form">
+          <input id="ai-chat-input" type="text" class="neon-input" placeholder="Ask math, game tips, facts, or quotes..." autocomplete="off" />
+          <button type="submit" class="neon-btn">Send</button>
+        </form>
       </div>
-      <div class="score-box">
-        <span class="label">HIGH SCORE</span>
-        <span id="high-score" class="value neon-pink">0</span>
+
+      <!-- 2. Password Generator -->
+      <div id="tool-password-gen" class="tool-panel tool-card hidden">
+        <div class="tool-header">
+          <h2>Password Generator</h2>
+          <span id="pw-copy-status" class="tool-status"></span>
+        </div>
+        <div class="pw-display-row">
+          <input id="pw-output" type="text" class="neon-input pw-output" readonly aria-label="Generated password" />
+          <button id="pw-copy-btn" type="button" class="neon-btn">Copy</button>
+        </div>
+        <div class="pw-slider-row">
+          <label for="pw-length">Length: <strong id="pw-length-val">16</strong></label>
+          <input id="pw-length" type="range" min="6" max="32" value="16" class="neon-slider" />
+        </div>
+        <div class="pw-options">
+          <label class="toggle-item"><input id="pw-upper" type="checkbox" checked /> Uppercase (A-Z)</label>
+          <label class="toggle-item"><input id="pw-lower" type="checkbox" checked /> Lowercase (a-z)</label>
+          <label class="toggle-item"><input id="pw-numbers" type="checkbox" checked /> Numbers (0-9)</label>
+          <label class="toggle-item"><input id="pw-symbols" type="checkbox" checked /> Symbols (!@#$)</label>
+        </div>
+        <div class="pw-strength-wrap">
+          <div class="pw-strength-track"><div id="pw-strength-bar" class="pw-strength-bar"></div></div>
+          <span id="pw-strength-label" class="pw-strength-label">Strength: Strong</span>
+        </div>
+        <button id="pw-generate-btn" type="button" class="neon-btn full-width">Generate New Password</button>
       </div>
-      <button id="restart-btn" class="restart-btn">Restart</button>
-    </section>
 
-    <main class="game-stage">
-      <div id="game-status" class="game-status">Use Arrow Keys or WASD to move</div>
-      <div id="game-board" class="game-board"></div>
+      <!-- 3. QR Code Generator -->
+      <div id="tool-qr-gen" class="tool-panel tool-card hidden">
+        <div class="tool-header">
+          <h2>QR Code Generator</h2>
+          <span id="qr-status" class="tool-status">Instant PNG QR</span>
+        </div>
+        <div class="qr-input-row">
+          <input id="qr-input" type="text" class="neon-input" placeholder="Enter URL or text (e.g. https://github.com)" />
+          <button id="qr-generate-btn" type="button" class="neon-btn">Generate</button>
+        </div>
+        <div id="qr-preview" class="qr-preview">
+          <img id="qr-img" class="qr-img hidden" alt="Generated QR Code" />
+        </div>
+        <button id="qr-download-btn" type="button" class="neon-btn neon-pink-btn hidden">Download QR PNG</button>
+      </div>
 
-      <div id="touch-controls" class="touch-controls hidden">
-        <button class="dpad-btn" data-dir="UP" aria-label="Up">▲</button>
-        <div class="dpad-row">
-          <button class="dpad-btn" data-dir="LEFT" aria-label="Left">◀</button>
-          <button class="dpad-btn" data-dir="DOWN" aria-label="Down">▼</button>
-          <button class="dpad-btn" data-dir="RIGHT" aria-label="Right">▶</button>
+      <!-- 4. Smart Calculator -->
+      <div id="tool-calculator" class="tool-panel tool-card hidden">
+        <div class="tool-header">
+          <h2>Smart Calculator</h2>
+          <span class="tool-badge">Basic &amp; %</span>
+        </div>
+        <div class="calc-screen">
+          <div id="calc-history" class="calc-history"></div>
+          <div id="calc-display" class="calc-display">0</div>
+        </div>
+        <div class="calc-grid">
+          <button type="button" class="calc-btn calc-op" data-action="clear">C</button>
+          <button type="button" class="calc-btn calc-op" data-action="backspace">⌫</button>
+          <button type="button" class="calc-btn calc-op" data-action="percent">%</button>
+          <button type="button" class="calc-btn calc-op" data-val="/">÷</button>
+
+          <button type="button" class="calc-btn" data-val="7">7</button>
+          <button type="button" class="calc-btn" data-val="8">8</button>
+          <button type="button" class="calc-btn" data-val="9">9</button>
+          <button type="button" class="calc-btn calc-op" data-val="*">×</button>
+
+          <button type="button" class="calc-btn" data-val="4">4</button>
+          <button type="button" class="calc-btn" data-val="5">5</button>
+          <button type="button" class="calc-btn" data-val="6">6</button>
+          <button type="button" class="calc-btn calc-op" data-val="-">−</button>
+
+          <button type="button" class="calc-btn" data-val="1">1</button>
+          <button type="button" class="calc-btn" data-val="2">2</button>
+          <button type="button" class="calc-btn" data-val="3">3</button>
+          <button type="button" class="calc-btn calc-op" data-val="+">+</button>
+
+          <button type="button" class="calc-btn calc-zero" data-val="0">0</button>
+          <button type="button" class="calc-btn" data-val=".">.</button>
+          <button type="button" class="calc-btn calc-eq" data-action="equals">=</button>
         </div>
       </div>
-    </main>
+
+      <!-- 5. Quick Notes -->
+      <div id="tool-notes" class="tool-panel tool-card hidden">
+        <div class="tool-header">
+          <h2>Quick Notes</h2>
+          <span id="notes-status" class="tool-status">Auto-saved locally</span>
+        </div>
+        <textarea id="notes-area" class="notes-area" rows="8" placeholder="Write quick notes, ideas, or reminders... Saved automatically in your browser!"></textarea>
+        <div class="notes-footer">
+          <span id="notes-count" class="notes-count">0 words &bull; 0 chars</span>
+          <button id="notes-clear-btn" type="button" class="neon-btn neon-pink-btn">Clear Notes</button>
+        </div>
+      </div>
+    </section>
 
     <footer class="footer">
-      <p>Built with HTML, CSS &amp; Vanilla JS &bull; High scores saved locally</p>
+      <p>Built with HTML, CSS &amp; Vanilla JS &bull; High scores &amp; notes saved locally</p>
     </footer>
   </div>
 
   <script src="games.js"></script>
+  <script src="tools.js"></script>
 </body>
 </html>
